@@ -1,0 +1,19 @@
+test_twttr.py
+
+from twttr import shorten
+
+def test_plain_words():
+    assert shorten("hello") == "hll"
+def test_uppercase():
+    assert shorten("HELLO") == "HLL"
+def test_punctuation():
+    assert shorten("hello?!") == "hll?!"
+def test_special_cases():
+    assert shorten("") == ""
+    assert shorten("aeiou") == ""
+    assert shorten("try") == "try"
+    assert shorten("1234") == "1234"
+    assert shorten("1234hello") == "1234hll"
+    assert shorten("my cat ran away") == "my ct rn wy"
+
+
